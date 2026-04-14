@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<title>Student Helper Tool</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+  body { font-family: Arial, sans-serif; margin:0; background:#f9f9f9; }
+
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 20px; background:#004aad; color:white;
+  }
+
+  header a {
+    color:white; text-decoration:none; font-weight:bold;
+    margin-right:15px; cursor:pointer;
+  }
+
+  .nav-right { display:flex; align-items:center; gap:10px; }
+
+  /* 🔥 LIMIT MESSAGE STYLE */
+  #limitMsg {
+    text-align:center;
+    color:#b91c1c;
+    font-weight:bold;
+    padding:10px;
+    background:#fee2e2;
+    border-bottom:1px solid #fecaca;
+    min-height:20px;
+  }
+
+  .main { display:flex; min-height:calc(100vh - 60px); }
+
+  .sidebar {
+    width:220px;
+    background:#eee;
+    padding:15px;
+  }
+
+  .sidebar h4 { margin-top:20px; }
+
+  .sidebar button {
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    text-align:left;
+  }
+
+  .content {
+    flex:1;
+    padding:20px;
+  }
+
+  footer {
+    text-align:center;
+    padding:15px;
+    background:#222;
+    color:white;
+  }
+
+  footer a {
+    color:#ddd;
+    margin:0 5px;
+    cursor:pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-left">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <a href="contact.html">Support</a>
+  </div>
+</header>
+
+<!-- 🔥 GLOBAL LIMIT MESSAGE -->
+<div id="limitMsg"></div>
+<div id="usageCounter"></div>
+
+<!-- MAIN -->
+<div class="main">
+  
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h4>Free Tool</h4>
+    <button onclick="loadPercentageTool()">Percentage</button>
+
+    <h4>Basic Math</h4>
+    <button onclick="loadMathTool()">Math</button>
+    <button onclick="loadArithmeticTool()">Arithmetic</button>
+    <button onclick="loadGeometryTool()">Geometry</button>
+
+    <h4>Advanced</h4>
+    <button onclick="loadAlgebraAdvancedTool()">Algebra Advanced</button>
+    <button onclick="loadTrigonometryTool()">Trigonometry</button>
+    <button onclick="loadCalculusTool()">Calculus</button>
+    <button onclick="loadStatisticsTool()">Statistics</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>Welcome to Student Helper Tool</h2>
+    <p>Learn, Solve, Practice – All in One Place</p>
+
+    <div id="tool-area">
+      <p>Select a tool from the sidebar to start.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== COMMENT SECTION ===================== -->
+<section id="comment-section" style="margin-top:40px; padding:20px; background:#fff; border-radius:10px;">
+  <h3>💬 Community Help (Ask Your Problem)</h3>
+
+  <input id="commentName" placeholder="Your Name" style="width:100%; padding:10px; margin:10px 0;">
+  
+  <textarea id="commentText" placeholder="Write your math problem..." 
+    style="width:100%; padding:10px; height:100px;"></textarea>
+
+  <button onclick="addComment()" style="margin-top:10px;">Post Comment</button>
+
+  <div id="commentsList" style="margin-top:20px;"></div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#1e3a8a; color:white; padding:20px; margin-top:30px;">
+  
+  <div style="text-align:center; margin-bottom:10px;">
+    <a href="disclaimer.html" style="color:white; margin:0 10px;">Disclaimer</a>
+    |
+    <a href="privacy.html" style="color:white; margin:0 10px;">Privacy</a>
+    |
+    <a href="terms.html" style="color:white; margin:0 10px;">Terms</a>
+  </div>
+
+  <div style="text-align:center; font-size:14px; opacity:0.8;">
+    © 2026 Math Solver | All Rights Reserved
+  </div>
+
+</footer>
+
+<!-- JS FILES -->
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+<script src="js/main.js"></script>
+
+<!-- TOOLS -->
+<script src="js/percentage.js"></script>
+<script src="js/math.js"></script>
+<script src="js/arithmetic.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/algebra-advanced.js"></script>
+<script src="js/trigonometry.js"></script>
+<script src="js/calculus.js"></script>
+<script src="js/statistics.js"></script>
+
+<!-- OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+</body>
+</html>
